@@ -134,7 +134,7 @@ export const CreationSection: React.FC = () => {
             className="w-full h-auto rounded-2xl"
           />
           <div className="grid grid-cols-4 gap-6">
-            {[2, 3, 4, 5].map((n) => (
+            {[1, 2, 3, 4].map((n) => (
               <div key={n} className="rounded-2xl overflow-hidden">
                 <video
                   src={`/msvid${n}.mp4`}
