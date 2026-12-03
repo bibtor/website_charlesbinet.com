@@ -7,7 +7,7 @@ import Head from "next/head";
 import { WorkPile, ALL_ASSETS } from "@/components/WorkPile";
 import { WorkFeed } from "@/components/WorkFeed";
 import { MobileWorkStrip } from "@/components/MobileWorkStrip";
-import { ClientTicker } from "@/components/ClientTicker";
+import { ClientGrid } from "@/components/ClientGrid";
 import { QuoteStack } from "@/components/QuoteStack";
 import { AppsGrid } from "@/components/AppsGrid";
 import { RevealText } from "@/components/RevealText";
@@ -31,6 +31,13 @@ const contactButtons = [
 // Muted body with white inline emphasis, plkv-style
 const Em = ({ children }: { children: React.ReactNode }) => (
   <span className="text-white">{children}</span>
+);
+
+// Small section label in the left column: caption size, muted, fades with the column
+const SectionLabel = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
+  <h2 className={`fade-unit text-[13px] leading-none font-medium tracking-[0.02em] text-white/40 ${className}`}>
+    {children}
+  </h2>
 );
 
 export default function Home() {
@@ -239,23 +246,20 @@ export default function Home() {
               Unmounted in focus mode so its rAF loop doesn't drain the phone. */}
           <motion.div {...fadeUp(0.1)} className="md:hidden">
             {!focusMode && (
-              <>
-                <MobileWorkStrip
-                  assets={ALL_ASSETS}
-                  onExplored={unlockNuggets}
-                  onAssetClick={(src) => {
-                    setSeedSrc(src);
-                    setFocusMode(true);
-                  }}
-                />
-                {/* Availability — tucked right under the strip */}
-                <AvailabilityTags className="fade-unit mt-3 justify-center" />
-              </>
+              <MobileWorkStrip
+                assets={ALL_ASSETS}
+                onExplored={unlockNuggets}
+                onAssetClick={(src) => {
+                  setSeedSrc(src);
+                  setFocusMode(true);
+                }}
+              />
             )}
           </motion.div>
 
-          {/* Statement — both paragraphs together, kugiri line reveals */}
-          <div className="flex flex-col gap-4">
+          {/* What I do: statement + portfolio prompt, kugiri line reveals */}
+          <section className="flex flex-col gap-4">
+            <SectionLabel>What I do</SectionLabel>
             <RevealText className="text-[19px] leading-[1.5] text-white/50" delay={0.15}>
               <Em>I fix early SaaS companies' chaos</Em>, turning complex, messy products into{" "}
               <Em>clear, scalable, and high-converting software</Em>.
@@ -265,98 +269,108 @@ export default function Home() {
               I audit your product, build your foundational design system, scope and execute your
               product flows and website, async.
             </RevealText>
-          </div>
 
-          {/* Client ticker */}
-          <motion.div {...fadeUp(0.4)}>
-            <ClientTicker />
-          </motion.div>
+            <RevealText className="text-[19px] leading-[1.5] text-white/50" delay={0.4}>
+              Check out my{" "}
+              <button
+                data-open-portfolio
+                className="text-white hover:opacity-70 transition-opacity cursor-pointer"
+              >
+                portfolio
+              </button>
+              , level up your design career with{" "}
+              <a
+                href="https://adplist.org/mentors/charles-binet"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:opacity-70 transition-opacity"
+              >
+                coaching
+              </a>
+              , or just{" "}
+              <a
+                href="https://www.linkedin.com/in/charles-binet/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:opacity-70 transition-opacity"
+              >
+                connect with me
+              </a>{" "}
+              to chat.
+            </RevealText>
+          </section>
 
-          {/* Domains */}
-          <motion.div className="grid grid-cols-2 gap-x-4 gap-y-1.5" {...fadeUp(0.45)}>
-            {[
-              "Zero to One projects",
-              "Interface design",
-              "Branding",
-              "Motion design",
-              "Wireframing",
-              "Product strategy",
-              "Illustration & 3D",
-              "Prototyping",
-              "Design System",
-              "Copywriting",
-              "Growth",
-            ].map((domain) => (
-              <span key={domain} className="fade-unit text-[19px] leading-[1.5] text-white/50">
-                {domain}
-              </span>
-            ))}
-          </motion.div>
+          {/* Availability: status pills at body size */}
+          <motion.section className="flex flex-col gap-4" {...fadeUp(0.45)}>
+            <SectionLabel>Availability</SectionLabel>
+            <AvailabilityTags />
+          </motion.section>
 
-          {/* Creator of — inline emphasis */}
-          <RevealText className="text-[19px] leading-[1.5] text-white/50" delay={0.5}>
-            Creator of MacOS apps{" "}
-            <a href="https://datasweeper.app" target="_blank" rel="noopener noreferrer" className="text-white hover:opacity-70 transition-opacity">
-              Datasweeper
-            </a>
-            , and{" "}
-            <a href="https://pictokit.app" target="_blank" rel="noopener noreferrer" className="text-white hover:opacity-70 transition-opacity">
-              PictoKit
-            </a>
-            . iOS minesweeper give back app{" "}
-            <a href="https://www.minesquad.app/" target="_blank" rel="noopener noreferrer" className="text-white hover:opacity-70 transition-opacity">
-              Minesquad
-            </a>
-            . Web app investor tracker{" "}
-            <a href="https://www.whalesnest.app/" target="_blank" rel="noopener noreferrer" className="text-white hover:opacity-70 transition-opacity">
-              Whale's Nest
-            </a>
-            .
-          </RevealText>
+          {/* Clients: static bento of logos */}
+          <motion.section className="flex flex-col gap-4" {...fadeUp(0.5)}>
+            <SectionLabel>Clients</SectionLabel>
+            <ClientGrid />
+          </motion.section>
 
-          {/* Apps grid */}
-          <motion.div {...fadeUp(0.6)}>
-            <AppsGrid />
-          </motion.div>
+          <section className="flex flex-col gap-4">
+            <SectionLabel>Area of expertise</SectionLabel>
+            <motion.div className="grid grid-cols-2 gap-x-4 gap-y-1.5" {...fadeUp(0.55)}>
+              {[
+                "Zero to One projects",
+                "Interface design",
+                "Branding",
+                "Motion design",
+                "Wireframing",
+                "Product strategy",
+                "Illustration & 3D",
+                "Prototyping",
+                "Design System",
+                "Copywriting",
+                "Growth",
+              ].map((domain) => (
+                <span key={domain} className="fade-unit text-[19px] leading-[1.5] text-white/50">
+                  {domain}
+                </span>
+              ))}
+            </motion.div>
+          </section>
 
-          {/* Prompts */}
-          <RevealText className="text-[19px] leading-[1.5] text-white/50" delay={0.7}>
-            Check out my{" "}
-            <button
-              data-open-portfolio
-              className="text-white hover:opacity-70 transition-opacity cursor-pointer"
-            >
-              portfolio
-            </button>
-            , level up your design career with{" "}
-            <a
-              href="https://adplist.org/mentors/charles-binet"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white hover:opacity-70 transition-opacity"
-            >
-              coaching
-            </a>
-            , or just{" "}
-            <a
-              href="https://www.linkedin.com/in/charles-binet/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white hover:opacity-70 transition-opacity"
-            >
-              connect with me
-            </a>{" "}
-            to chat.
-          </RevealText>
+          <section className="flex flex-col gap-4">
+            <SectionLabel>My own apps</SectionLabel>
+            <RevealText className="text-[19px] leading-[1.5] text-white/50" delay={0.5}>
+              Creator of MacOS apps{" "}
+              <a href="https://datasweeper.app" target="_blank" rel="noopener noreferrer" className="text-white hover:opacity-70 transition-opacity">
+                Datasweeper
+              </a>
+              , and{" "}
+              <a href="https://pictokit.app" target="_blank" rel="noopener noreferrer" className="text-white hover:opacity-70 transition-opacity">
+                PictoKit
+              </a>
+              . iOS minesweeper give back app{" "}
+              <a href="https://www.minesquad.app/" target="_blank" rel="noopener noreferrer" className="text-white hover:opacity-70 transition-opacity">
+                Minesquad
+              </a>
+              . Web app investor tracker{" "}
+              <a href="https://www.whalesnest.app/" target="_blank" rel="noopener noreferrer" className="text-white hover:opacity-70 transition-opacity">
+                Whale's Nest
+              </a>
+              .
+            </RevealText>
+            <motion.div {...fadeUp(0.6)}>
+              <AppsGrid />
+            </motion.div>
+          </section>
 
-          {/* Quotes from the about page */}
-          <motion.div {...fadeUp(0.8)}>
-            <QuoteStack />
-          </motion.div>
+          <section className="flex flex-col gap-4">
+            <SectionLabel>What people say</SectionLabel>
+            <motion.div {...fadeUp(0.8)}>
+              <QuoteStack />
+            </motion.div>
+          </section>
 
           {/* Principles */}
-          <motion.div className="flex flex-col gap-2 pb-8" {...fadeUp(0.9)}>
-            <span className="fade-unit text-[19px] leading-[1.5] text-white">Principles</span>
+          <motion.section className="flex flex-col gap-2 pb-8" {...fadeUp(0.9)}>
+            <SectionLabel className="mb-2">Principles</SectionLabel>
             {[
               "Converge for decisions",
               "Disperse for execution",
@@ -371,7 +385,7 @@ export default function Home() {
                 {principle}
               </span>
             ))}
-          </motion.div>
+          </motion.section>
 
           {/* Nuggets — easter egg, unlocked by playing through all the work */}
           {nuggetsUnlocked && (
@@ -382,9 +396,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.32, 0.72, 0, 1] }}
             >
-              <span className="fade-unit text-[19px] leading-[1.5] text-white">
-                Nuggets (well deserved scroll master!)
-              </span>
+              <SectionLabel className="mb-2">Nuggets (well deserved scroll master!)</SectionLabel>
               {[
                 "Married. Dad of three.",
                 "French expat. Living in the North of Sweden.",
@@ -439,13 +451,6 @@ export default function Home() {
                     setFocusMode(true);
                   }}
                 />
-                {/* Availability — centred under the stage, on the arrows' baseline */}
-                <motion.div
-                  className="absolute bottom-5 left-0 right-0 z-10 flex justify-center pointer-events-none"
-                  {...fadeUp(0.5)}
-                >
-                  <AvailabilityTags className="pointer-events-auto" />
-                </motion.div>
               </motion.div>
             )}
           </AnimatePresence>

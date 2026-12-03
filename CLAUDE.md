@@ -18,9 +18,9 @@ Minimalist personal portfolio for a product designer. The homepage was fully red
 
 ## Homepage layout
 - **Fixed header** (top-left, 20px margins): ID card + 3 contact buttons (LinkedIn / Cal / Dribbble). In focus mode the card collapses and the buttons crossfade to a square × close button.
-- **Left column (33%)**, scrollable, content dissolves near the header via BOTH a CSS mask on the aside and a JS per-unit fade (kugiri `[data-line]` + `.fade-unit` elements): statement paragraphs (kugiri line reveals) → client logo ticker (2 counter-rotating rows) → domains grid → "Creator of" line → 2×2 apps grid (cursor 3D tilt ±14°) → prompts → quotes stack → principles → nuggets (easter egg).
+- **Left column (33%)**, scrollable, content dissolves near the header via BOTH a CSS mask on the aside and a JS per-unit fade (kugiri `[data-line]` + `.fade-unit` elements): labelled sections (`SectionLabel`, 13px white/40): What I do (statement + portfolio/coaching prompt, kugiri line reveals) → Availability (pills) → Clients (static `ClientGrid` bento, 4 cols, 3 wide tiles) → Area of expertise (domains grid) → My own apps ("Creator of" line + 2×2 apps grid, cursor 3D tilt ±14°) → What people say (quotes stack) → Principles → nuggets (easter egg).
 - **Right column (67%)**: `WorkPile` — one slide at a time, flip-up/push-back 3D transition (direction-aware), cursor tilt, wheel momentum, ↑/↓ arrows + keys, 3s auto-swap. Click seeds **focus mode**.
-- **Focus mode**: left column collapses; `WorkFeed` = forever-scrolling vertical case-study feed (3 copies + scroll wrap), per-project sections (Brickanta, Depict, Zettle, Minesquad, Datasweeper, PictoKit) with header/description/Role/Impact text and images/videos (pairs side-by-side). Arrows jump between project headers (wrap-suppression while smooth scrolling). Opens centered on the clicked asset (`initialSrc`).
+- **Focus mode**: left column collapses; `WorkFeed` = forever-scrolling vertical case-study feed (3 copies + scroll wrap), per-project sections (Brickanta, Depict, Zettle, Minesquad, Datasweeper, PictoKit) with header/description/Role/Impact text and images/videos (pairs side-by-side). Arrows jump between project headers (wrap-suppression while smooth scrolling). Above the arrows (desktop only) a project rail: one icon per FEED header, active = last header above 40% of the view; selected item gets the #171719 card bg (framer `layoutId` slide), others are dimmed grayscale icons with a name tooltip on hover; click jumps to that project in the nearest copy. Opens centered on the clicked asset (`initialSrc`).
 - **Mobile**: vertical pile hidden; `MobileWorkStrip` (280px, auto-drifting, hand-scrollable, images only) sits after the header; app cards stack icon-above-text; focus feed goes full `100dvh`.
 
 ## Key components
@@ -28,8 +28,8 @@ Minimalist personal portfolio for a product designer. The homepage was fully red
 - `WorkFeed.tsx` — focus-mode infinite feed; FEED is the single source of case-study content/order
 - `MobileWorkStrip.tsx` — mobile horizontal marquee
 - `RevealText.tsx` — kugiri masked line reveal (use `opacity:0` pre-split, never `visibility:hidden` — kugiri skips hidden content)
-- `ClientTicker.tsx`, `AppsGrid.tsx`, `QuoteStack.tsx`
-- `AvailabilityTags.tsx` — the two availability pills ("Booked until end 2026" / "Open in Jan 2027"); rendered under the desktop pile (absolute, bottom-5 centred) and under the mobile strip. Edit the dates there when availability changes
+- `ClientGrid.tsx` (static client bento; the old double ticker was removed 2026-12-03), `AppsGrid.tsx`, `QuoteStack.tsx`
+- `AvailabilityTags.tsx` — the two availability pills ("Booked until end 2026" / "Open in Jan 2027") at body size (19px), rendered only in the left column's Availability section. Edit the dates there when availability changes
 - Easter egg: nuggets unlock after ~3 full manual passes through the assets (WorkPile manual advances / strip hand-scroll distance)
 
 ## Gotchas

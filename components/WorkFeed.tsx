@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronUp, ChevronDown } from "lucide-react";
 
@@ -88,12 +88,12 @@ const FEED: FeedBlock[] = [
   {
     type: "text",
     title: "Role",
-    body: "From concept to delivery, I have made almost everything in this app. I wanted to find a way to use what I know to benefit society. This minesweeper collects money to remove real landmines in the world. I partnered with Fredrik Johansson for the 3D model and animation, and Josef Falkensjöld for the music.",
+    body: "From concept to delivery, I have made everything in this app except the music, which is by Josef Falkensjöld. I wanted to find a way to use what I know to benefit society. This minesweeper collects money to remove real landmines in the world.",
   },
   {
     type: "text",
     title: "Impact",
-    body: "Signed a partnership with The HALO Trust, the biggest non-profit organisation in the world for mine removal. I am donating 50% of my profits to them. So far 150+ downloads :D",
+    body: "Signed a partnership with The HALO Trust, the biggest non-profit organisation in the world for mine removal. I am donating 50% of my profits to them.",
   },
   { type: "assets", srcs: ["/minesquad1.webp"] },
   { type: "assets", srcs: ["/minesquad2.webp"] },
@@ -106,11 +106,6 @@ const FEED: FeedBlock[] = [
     type: "text",
     title: "Role",
     body: "Conceptualised and shipped solo. I needed to clean my \"system data\" that was very hard to find. Apps were I believed too expensive. So I solved my own problem, started to have fun with it and released it to the world.",
-  },
-  {
-    type: "text",
-    title: "Impact",
-    body: "So far got 10+ customers :D",
   },
   { type: "video", src: "/dsvid1.mp4" },
   { type: "video", src: "/dsvid2.mp4" },
@@ -167,7 +162,7 @@ const DIMS: Record<string, [number, number]> = {
   "/zettle7.gif": [1600, 1200],
   "/depictvid1.mp4": [1080, 1080],
   "/depictvid2.mp4": [1824, 1080],
-  "/dsvid1.mp4": [1976, 1080],
+  "/dsvid1.mp4": [1920, 1080],
   "/dsvid2.mp4": [1452, 1080],
   "/msvid1.mp4": [1000, 1000],
   "/msvid2.mp4": [1000, 1000],
@@ -295,6 +290,11 @@ function FeedBlockView({ block }: { block: FeedBlock }) {
   );
 }
 
+// One entry per project header, in feed order (drives the project rail)
+const PROJECTS = FEED.filter(
+  (b): b is Extract<FeedBlock, { type: "header" }> => b.type === "header"
+);
+
 /**
  * Forever-scrolling vertical feed (plkv-style focus mode). The list renders
  * three times; when the scroll position drifts out of the middle copy it
@@ -307,6 +307,8 @@ export function WorkFeed({ initialSrc }: { initialSrc?: string }) {
   // at the copy seam (which sat in the middle of the Zettle section).
   const jumping = useRef(false);
   const settleTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // Index (into PROJECTS) of the section being read: last header above 40% of the view
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
     const el = ref.current;
@@ -343,7 +345,21 @@ export function WorkFeed({ initialSrc }: { initialSrc?: string }) {
       if (el.scrollTop < third * 0.5) el.scrollTop += third;
       else if (el.scrollTop > third * 1.5) el.scrollTop -= third;
     };
+    let raf = 0;
+    const track = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const line = el.getBoundingClientRect().top + el.clientHeight * 0.4;
+        let idx = 0;
+        el.querySelectorAll<HTMLElement>("[data-feed-header]").forEach((h, i) => {
+          if (h.getBoundingClientRect().top <= line) idx = i;
+        });
+        setActive(idx % PROJECTS.length);
+      });
+    };
+    track();
     const onScroll = () => {
+      if (!jumping.current) track();
       if (!ready) return;
       if (jumping.current) {
         // wait for the smooth jump to settle, then normalize invisibly
@@ -351,6 +367,7 @@ export function WorkFeed({ initialSrc }: { initialSrc?: string }) {
         settleTimer.current = setTimeout(() => {
           jumping.current = false;
           wrap();
+          track();
         }, 160);
         return;
       }
@@ -360,32 +377,58 @@ export function WorkFeed({ initialSrc }: { initialSrc?: string }) {
     return () => {
       clearTimeout(t);
       clearTimeout(settleTimer.current);
+      cancelAnimationFrame(raf);
       el.removeEventListener("scroll", onScroll);
     };
   }, [initialSrc]);
+
+  // Scroll offsets of every header (all three copies), relative to the scroller
+  const headerTops = () => {
+    const el = ref.current;
+    if (!el) return [];
+    const containerTop = el.getBoundingClientRect().top;
+    return [...el.querySelectorAll<HTMLElement>("[data-feed-header]")].map(
+      (h) => h.getBoundingClientRect().top - containerTop + el.scrollTop
+    );
+  };
+
+  const smoothTo = (target: number, project: number) => {
+    const el = ref.current;
+    if (!el) return;
+    jumping.current = true;
+    setActive(project);
+    // safety: if the scroll never fires (already at target), release the lock
+    clearTimeout(settleTimer.current);
+    settleTimer.current = setTimeout(() => {
+      jumping.current = false;
+    }, 400);
+    el.scrollTo({ top: target, behavior: "smooth" });
+  };
 
   // Arrows jump to the previous / next project section top
   const jumpToSection = (dir: number) => {
     const el = ref.current;
     if (!el) return;
-    const containerTop = el.getBoundingClientRect().top;
-    const tops = [...el.querySelectorAll<HTMLElement>("[data-feed-header]")].map(
-      (h) => h.getBoundingClientRect().top - containerTop + el.scrollTop
-    );
+    const tops = headerTops();
     const current = el.scrollTop;
-    const target =
+    const i =
       dir > 0
-        ? tops.find((t) => t > current + 10)
-        : [...tops].reverse().find((t) => t < current - 10);
-    if (target !== undefined) {
-      jumping.current = true;
-      // safety: if the scroll never fires (already at target), release the lock
-      clearTimeout(settleTimer.current);
-      settleTimer.current = setTimeout(() => {
-        jumping.current = false;
-      }, 400);
-      el.scrollTo({ top: target, behavior: "smooth" });
-    }
+        ? tops.findIndex((t) => t > current + 10)
+        : tops.length - 1 - [...tops].reverse().findIndex((t) => t < current - 10);
+    if (i >= 0 && i < tops.length) smoothTo(tops[i], i % PROJECTS.length);
+  };
+
+  // Project rail: jump to that project's header in whichever copy is nearest
+  const jumpToProject = (project: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const tops = headerTops();
+    let best = -1;
+    tops.forEach((t, i) => {
+      if (i % PROJECTS.length !== project) return;
+      if (best < 0 || Math.abs(t - el.scrollTop) < Math.abs(tops[best] - el.scrollTop)) best = i;
+    });
+    if (best >= 0) smoothTo(tops[best], project);
   };
 
   return (
@@ -399,8 +442,49 @@ export function WorkFeed({ initialSrc }: { initialSrc?: string }) {
         </div>
       </div>
 
-      {/* Up / down navigation */}
+      {/* Project rail + up / down navigation */}
       <div className="absolute right-5 bottom-5 z-10 flex flex-col gap-2">
+        <nav aria-label="Projects" className="hidden md:flex flex-col gap-1 mb-2">
+          {PROJECTS.map((p, i) => {
+            const on = i === active;
+            return (
+              <button
+                key={p.name}
+                aria-label={p.name}
+                aria-current={on ? "true" : undefined}
+                onClick={() => jumpToProject(i)}
+                className="group relative w-10 h-10 rounded-xl flex items-center justify-center"
+              >
+                {on && (
+                  <motion.span
+                    layoutId="project-rail-active"
+                    className="absolute inset-0 rounded-xl"
+                    style={{ backgroundColor: "#171719" }}
+                    transition={{ type: "spring", stiffness: 520, damping: 40 }}
+                  />
+                )}
+                <img
+                  src={p.icon}
+                  alt=""
+                  className={`relative w-6 h-6 rounded-[7px] transition-[opacity,filter] duration-200 ${
+                    p.whiteIcon ? "bg-white p-[2px] object-contain" : "object-cover"
+                  } ${
+                    on
+                      ? "opacity-100"
+                      : `${p.whiteIcon ? "opacity-20" : "opacity-35"} grayscale group-hover:opacity-80 group-hover:grayscale-0`
+                  }`}
+                />
+                {/* name on hover, to the left of the rail */}
+                <span
+                  className="pointer-events-none absolute right-full mr-2 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[13px] leading-none text-white/80 opacity-0 translate-x-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0"
+                  style={{ backgroundColor: "#171719" }}
+                >
+                  {p.name}
+                </span>
+              </button>
+            );
+          })}
+        </nav>
         {[
           { Icon: ChevronUp, dir: -1, label: "Previous project" },
           { Icon: ChevronDown, dir: 1, label: "Next project" },
