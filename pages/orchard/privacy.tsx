@@ -20,7 +20,10 @@ export default function OrchardPrivacy() {
       <h2>The short version</h2>
       <ul>
         <li>The App has no accounts. It never asks for your name, email address or phone number.</li>
-        <li>Your boards, results, streak and settings stay on your device.</li>
+        <li>
+          Your boards, results, streak and settings are saved on your device and in your own private iCloud
+          account, so they follow you to your other iPhone or iPad. The Developer can&apos;t see them.
+        </li>
         <li>
           The App sends anonymous usage statistics to Google Firebase Analytics to help improve the game. They are
           not linked to you and are not used for advertising or to track you across other apps.
@@ -39,13 +42,30 @@ export default function OrchardPrivacy() {
         location. This data is not linked to your identity and is not used for advertising.
       </p>
       <p>
+        <strong>Progress sync.</strong> If you are signed in to iCloud, the App saves your progress (results,
+        boards in play, streak, achievements and game settings) in your own private iCloud account, so it is the
+        same on your iPhone and iPad. It is stored by Apple in your iCloud account and counts toward your iCloud
+        storage. The Developer can&apos;t see it. You can turn it off for Orchard in iCloud settings on your device
+        (Settings &gt; your name &gt; iCloud), and delete it there under Manage Storage. With it off, your progress
+        stays on your device.
+      </p>
+      <p>
         <strong>Purchases.</strong> Pro is bought through the App Store. Apple handles the payment; the Developer
         sees only that a purchase was made, never your payment details or Apple Account.
       </p>
       <p>
-        <strong>Contact.</strong> If you send a message from the App&apos;s Contact screen, it opens your Mail app
-        with your message, the app version and your device model filled in. Nothing is sent until you send that
-        email yourself, and it then reaches the Developer like any email.
+        <strong>Game Center.</strong> If you are signed in to Game Center on your device, the App reports the
+        achievements you earn to Apple&apos;s Game Center, so they appear there. Game Center is run by Apple under
+        Apple&apos;s privacy policy (<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>).
+        The Developer does not receive your Game Center name or player ID, and the App sends nothing to Game Center
+        if you are not signed in.
+      </p>
+      <p>
+        <strong>Contact.</strong> If you send a message from the App&apos;s Contact screen, the App sends your
+        message, the app version, your device model and its iOS version to the Developer through a messaging
+        service (Telegram). Nothing is sent until you tap Send. The App adds no name, email address or other
+        contact details, and the message is not linked to your identity. If you would like a reply, include a way
+        to reach you in your message.
       </p>
       <p>
         <strong>Reminders.</strong> If you allow notifications, the daily reminder is scheduled on your device. No
@@ -54,9 +74,13 @@ export default function OrchardPrivacy() {
 
       <h2>Third parties</h2>
       <p>
-        The App&apos;s only third-party service is Google Firebase Analytics (Google LLC), which processes the usage
-        statistics above on the Developer&apos;s behalf. See Google&apos;s privacy policy at{" "}
-        <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>.
+        The App uses two third-party services: Google Firebase Analytics (Google LLC), which processes the usage
+        statistics above on the Developer&apos;s behalf, and Telegram, which carries Contact messages to the
+        Developer. See Google&apos;s privacy policy at{" "}
+        <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a> and Telegram&apos;s at{" "}
+        <a href="https://telegram.org/privacy">https://telegram.org/privacy</a>. Progress sync uses your own iCloud
+        account with Apple, not a service of the Developer&apos;s; see Apple&apos;s privacy policy at{" "}
+        <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>.
       </p>
       <p>
         The Developer may disclose information if required by law, or when needed to protect their rights or your
@@ -65,14 +89,14 @@ export default function OrchardPrivacy() {
 
       <h2>Your choices</h2>
       <p>
-        You can stop all collection by uninstalling the App. To ask for any data you sent by email to be deleted,
-        write to <Mail address={EMAIL} />.
+        You can stop all collection by uninstalling the App. You can turn off progress sync in iCloud settings. To
+        ask for a message you sent from the App or by email to be deleted, write to <Mail address={EMAIL} />.
       </p>
 
       <h2>Data retention</h2>
       <p>
-        Usage statistics are kept in Firebase for 2 months and then deleted. Emails you send are kept only as long
-        as needed to answer you.
+        Usage statistics are kept in Firebase for 2 months and then deleted. Messages you send from the App or by
+        email are kept only as long as needed to read and act on them.
       </p>
 
       <h2>Children</h2>
