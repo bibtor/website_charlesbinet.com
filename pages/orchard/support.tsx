@@ -9,7 +9,7 @@ export default function OrchardSupport() {
       path="/orchard/support"
     >
       <h1>Orchard support</h1>
-      <p>Orchard is a calm daily puzzle: plant one apple in every row, column and region.</p>
+      <p>Orchard is a calm daily puzzle: place one fruit in every row, column and region.</p>
 
       <h2>Contact</h2>
       <p>
@@ -20,12 +20,16 @@ export default function OrchardSupport() {
 
       <h3>Restore purchases</h3>
       <p>
-        Open Settings › Restore purchase, or tap Restore purchase on the Pro screen. Use the same Apple Account you
+        Open Settings › About › Restore purchase, or tap Restore purchase on the Pro screen. Use the same Apple Account you
         bought Pro with.
       </p>
 
       <h3>Lost progress</h3>
-      <p>Your progress is stored on this device. Deleting the app deletes it.</p>
+      <p>
+        Signed in to iCloud, your progress syncs between your iPhone and iPad through your own private iCloud
+        account, and comes back if you reinstall Orchard. Without iCloud it is stored on this device only, and
+        deleting the app deletes it.
+      </p>
 
       <h3>Reminders</h3>
       <p>

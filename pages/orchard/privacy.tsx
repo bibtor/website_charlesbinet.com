@@ -34,7 +34,7 @@ export default function OrchardPrivacy() {
       <h2>What the App sends</h2>
       <p>
         <strong>Usage statistics.</strong> The App uses Google Firebase Analytics to count how the game is used:
-        for example the app being opened, a board started or finished (difficulty, time, whether it was Clean,
+        for example the app being opened, a board started or finished (difficulty, time, whether it was Perfect,
         clashes and hints used), the tutorial, streaks, and the purchase screen being shown or a purchase made.
         Firebase also records the app version, the operating system, your device model, a random app-instance ID
         created by Firebase, and an approximate region (country or city level) derived from your IP address. The
