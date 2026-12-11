@@ -24,6 +24,21 @@ export default function OrchardSupport() {
         bought Pro with.
       </p>
 
+      <h3>Undo and lives</h3>
+      <p>
+        Each board gives you three lives. A clash between two apples costs one. With Pro, tap the undo button on the
+        board to step back one move, or hold it to step back several. Undoing a clash gives its life back, and a lost
+        board can be undone too. A board with a clash is no longer Perfect, even after an undo. To start a board
+        again, tap the button on the left of the bottom bar.
+      </p>
+
+      <h3>Hints</h3>
+      <p>
+        With Pro, tap the lightbulb on the board. A hint outlines the cells and regions to look at and explains the
+        next step; you place the marks yourself. If one of your marks is wrong, the hint points to it. A hint adds
+        20 seconds to the clock, and the solve is no longer Perfect.
+      </p>
+
       <h3>Lost progress</h3>
       <p>
         Signed in to iCloud, your progress syncs between your iPhone and iPad through your own private iCloud
